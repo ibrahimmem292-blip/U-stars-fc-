@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function isOwner() {
+   return request.auth != null && request.auth.uid == "Q1axTMhGmRPnzVrijDkroNMasqB2";
+  }
+  match /players/{doc} { allow read: if true; allow create, update, delete: if isOwner(); }
+  match /fixtures/{doc} { allow read: if true; allow create, update, delete: if isOwner(); }
+  match /news/{doc} { allow read: if true; allow create, update, delete: if isOwner(); }
+ }
+}
